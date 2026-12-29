@@ -1,0 +1,64 @@
+services:
+  spider:
+    build:
+      context: ./spider2
+      dockerfile: apider_Dockerfile2
+    image: spider_images
+    container_name: github_sprider
+    working_dir: /app/github_spider2
+    volumes:
+      - ./spider2:/app/github_spider2
+    command: python github_spider2.py
+    restart: "no"
+  
+  api:
+    build:
+      context: ./api2
+      dockerfile: api_Dockerfile2
+    image: api_images
+    container_name: github_api
+    depends_on:
+      spider:
+        condition:
+          service_completed_successfully
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./spider2/github2.csv:/app/github_api2/github2.csv
+    restart: unless-stopped
+  api1:
+    image: api_images
+    container_name: github_api1
+    depends_on:
+      spider:
+        condition:
+          service_completed_successfully
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./spider2/github2.csv:/app/github_api2/github2.csv
+    restart: unless-stopped
+  api2:
+    image: api_images
+    container_name: github_api2
+    depends_on:
+      spider:
+        condition:
+          service_completed_successfully
+    ports:
+      - "8002:8000"
+    volumes:
+      - ./spider2/github2.csv:/app/github_api2/github2.csv
+    restart: unless-stopped
+  api3:  
+    image: api_images
+    container_name: github_api3
+    depends_on:
+      spider:
+        condition:
+          service_completed_successfully
+    ports:
+      - "8003:8000"
+    volumes:
+      - ./spider2/github2.csv:/app/github_api2/github2.csv
+    restart: unless-stopped        

@@ -1,0 +1,4 @@
+FROM python:3.11-slim
+WORKDIR /app/github_spider2
+COPY spider_requirements2.txt .
+RUN pip install --no-cache-dir -r spider_requirements2.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
